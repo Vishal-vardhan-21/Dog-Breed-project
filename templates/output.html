@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Prediction Result</title>
+</head>
+
+<body style="text-align:center; font-family: Arial; margin-top: 50px;">
+
+    <h1>🐶 Dog Breed Prediction</h1>
+
+    <h2>Breed: {{ prediction }}</h2>
+
+    <h3>Confidence: {{ confidence }}%</h3>
+
+    <div class="top-predictions">
+        <h3>Top 3 Predictions:</h3>
+        {% for pred in top_predictions %}
+        <div class="prediction-item">
+            <div class="label-row">
+                <span>{{ pred.breed }}</span>
+                <span>{{ pred.probability }}%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: {{ pred.probability }}%;"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <br>
+
+    <a href="/">
+        <button style="padding:10px 20px; font-size:16px;">
+            Try Another Image
+        </button>
+    </a>
+
+</body>
+
+</html>
